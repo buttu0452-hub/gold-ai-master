@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="Gold AI Master — XAUUSD signal dashboard">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Gold AI Master</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--panel2:#171e2b;--gold:#e6b84c;--muted:#98a2b3;--line:#273142;--green:#26c281;--red:#ff6474}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1c2431 0,#090b10 55%);color:#f4f6fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 15px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:1.5px;color:var(--gold);font-size:20px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.pill{border:1px solid #5c4b25;color:#f1cd79;background:#2b2415;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:700}
+h1{font-size:25px;margin:25px 0 4px}.muted{color:var(--muted)}.small{font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.card{background:linear-gradient(145deg,#171e2b,#10151e);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 30px #0003}
+.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.value{font-size:25px;font-weight:800;margin-top:8px}.gold{color:var(--gold)}
+.signal{margin-top:14px;border-color:#665329}.signalrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.status{font-size:20px;font-weight:900;color:var(--gold)}.notice{margin-top:12px;padding:12px;border-radius:12px;background:#282315;color:#e8d6a6;font-size:12px;line-height:1.5}
+.chart{margin-top:16px;overflow:hidden}.charthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+iframe{width:100%;height:390px;border:0;border-radius:12px;background:#0d1118}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{border:1px solid var(--line);background:#1b2330;color:#e9edf5;border-radius:10px;padding:10px 13px;font-weight:700}
+button.active{background:#3a2e16;border-color:#94712c;color:#f4d17b}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.metric{background:#0d121b;border-radius:12px;padding:12px}.metric b{display:block;margin-top:5px}
+footer{text-align:center;color:#697486;font-size:11px;margin-top:24px}
+@media(max-width:430px){.value{font-size:21px}iframe{height:340px}.wrap{padding:16px 12px 30px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="top"><div><div class="brand">✦ GOLD AI MASTER</div><div class="sub">XAUUSD • Trading dashboard</div></div><div class="pill">SAFE MODE: ON</div></div>
+ <h1>Gold market</h1><div class="muted small">Your trading companion</div>
+ <section class="grid">
+  <div class="card"><div class="label">Instrument</div><div class="value gold">XAUUSD</div><div class="small muted">Gold / US Dollar</div></div>
+  <div class="card"><div class="label">Signal mode</div><div class="value">SAFE</div><div class="small muted">Demo analysis only</div></div>
+ </section>
+ <section class="card signal">
+  <div class="signalrow"><div><div class="label">Latest signal</div><div class="status" id="signal">WAIT</div></div><div class="pill">NOT LIVE YET</div></div>
+  <div class="notice">Live BUY/SELL signals abhi activate nahi hain. Pehle market-data feed aur strategy ko verify karna zaroori hai. Is screen par koi fake live signal nahi dikhaya ja raha.</div>
+  <div class="rows">
+   <div class="metric"><span class="small muted">Entry</span><b>—</b></div>
+   <div class="metric"><span class="small muted">Stop Loss</span><b>—</b></div>
+   <div class="metric"><span class="small muted">Take Profit</span><b>—</b></div>
+   <div class="metric"><span class="small muted">Confidence</span><b>—</b></div>
+  </div>
+ </section>
+ <section class="card chart">
+  <div class="charthead"><div><b>Live chart</b><div class="small muted">TradingView chart widget</div></div><span class="pill">XAUUSD</span></div>
+  <div id="tv"><iframe title="TradingView XAUUSD chart" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_gold&symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=0b0d12& studies=%5B%5D&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&allow_symbol_change=0&locale=en"></iframe></div>
+ </section>
+ <div class="controls"><button class="active" type="button">Safe Mode ON</button><button type="button" onclick="alert('Signal engine will be enabled after verified live-data connection.')">Signal engine: pending</button></div>
+ <footer>Gold AI Master • Version 0.1 prototype<br>Chart supplied by TradingView. Not financial advice.</footer>
+</main>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script>
+</body></html>
